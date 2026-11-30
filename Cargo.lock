@@ -56,7 +56,7 @@ version = "0.2.2"
 dependencies = [
  "criterion",
  "rand",
- "redis 1.8.2",
+ "redis 1.8.3",
  "regex",
  "rocket",
  "rocket_db_pools",
@@ -1659,9 +1659,9 @@ dependencies = [
 
 [[package]]
 name = "redis"
-version = "1.8.2"
+version = "1.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4bef8fa589dd53a8a379a7856de1365d0a1be50c6b8aebb5c01c1ec441a2c509"
+checksum = "c85db9332bbc47e826283f0a6058d747c478ed2278976279cefd22154d541b98"
 dependencies = [
  "arcstr",
  "combine",
