@@ -44,7 +44,7 @@ pub async fn set_cached(
 ) -> Result<(), ()> {
   cmd("SET")
     .arg(&[key, val])
-    .query_async::<_, ()>(conn)
+    .query_async::<()>(conn)
     .await
     .map_err(|_| ())
 }
@@ -52,7 +52,7 @@ pub async fn set_cached(
 pub async fn get_cached(conn: &mut aio::MultiplexedConnection, key: &str) -> Result<String, ()> {
   let value: Result<String, ()> = cmd("GET")
     .arg(&[key])
-    .query_async::<_, String>(conn)
+    .query_async::<String>(conn)
     .await
     .map_err(|_| ());
   value
@@ -66,7 +66,7 @@ pub async fn set_cached_asset(
   cmd("SET")
     .arg(key)
     .arg(val)
-    .query_async::<_, ()>(conn)
+    .query_async::<()>(conn)
     .await
     .map_err(|_| ())
 }
@@ -76,7 +76,7 @@ pub async fn get_cached_asset(
 ) -> Result<Vec<u8>, ()> {
   let result: Result<Vec<u8>, ()> = cmd("GET")
     .arg(&[key])
-    .query_async::<_, Vec<u8>>(conn)
+    .query_async::<Vec<u8>>(conn)
     .await
     .map_err(|_| ());
   match result {
@@ -100,7 +100,7 @@ pub async fn hget_cached(
   let value: Result<String, ()> = cmd("HGET")
     .arg(hash)
     .arg(key)
-    .query_async::<_, String>(conn)
+    .query_async::<String>(conn)
     .await
     .map_err(|_| ());
   value
@@ -221,7 +221,7 @@ impl LuckyStore {
       // (re)seed from Redis -- once per full rotation of the article set
       let all_articles_result: Result<Vec<String>, RedisError> = cmd("HKEYS")
         .arg("paper_order")
-        .query_async::<_, Vec<String>>(conn)
+        .query_async::<Vec<String>>(conn)
         .await;
       *bag = all_articles_result.unwrap_or_default();
       let mut rng = rand::rng();
